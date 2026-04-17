@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+      <script src="https://cdn.tailwindcss.com"></script>
+  <style type="text/tailwindcss">
+
+   @layer components {
+ 
+    .container{
+        @apply flex flex-row justify-evenly ;
+    }
+    .card{
+        @apply flex flex-col justify-center items-center w-[30%] border-4;
+    }
+    .cookie{
+        @apply w-[50%] h-fit hover:w-[60%] active:w-[40%] ; 
+    }
+    .btn{
+        @apply w-full  bg-amber-400 hover:bg-amber-800 active:bg-amber-100;
+    }
+    .btnDis{
+        @apply w-full  bg-gray-400;
+    }
+
+
+
+    } 
+    </style>
+    <script>
+
+        const cursorClick={
+            name:"cursorAuto",
+            level:0,
+            cost:10,
+            text:"AutoClick"
+        };
+        const GrandMaClick={
+             name:"GrandMa",
+            level:0,
+            cost:50,
+            text:"GranMa"
+        }
+        let arrBtn=[cursorClick,GrandMaClick];
+        let totalcookie=0;
+
+        
+        function CookieCount(){
+            if(totalcookie) control();
+            document.getElementById("countCookie").innerText++;
+            totalcookie=document.getElementById("countCookie").innerText;
+            
+        }
+        function levelClicker(btnID){
+            autoClick(btnID);
+            disabledBtn(btnID)
+        }
+
+
+        function disabledBtn(btnID){
+            const autoClickBtn=document.getElementById(btnID.name);
+
+            autoClickBtn.className="btnDis";
+            autoClickBtn.disabled=true;
+
+            console.dir(autoClickBtn);
+        }
+
+
+
+
+        function control(){
+            setInterval(()=>{
+           
+                arrBtn.forEach(element => {
+                    if(totalcookie>element.cost){
+                    openBtn(element);
+                    }
+                    else{
+                        disabledBtn(element);
+                    }
+                });
+        }
+            ,20);
+
+        }
+
+
+
+
+        function openBtn(btnId){
+            const autoClickBtn=document.getElementById(btnId.name);
+            autoClickBtn.className="btn";
+            autoClickBtn.disabled=false;
+
+        }
+
+        function autoClick(btnId){
+            const x=btnId.level+1;
+            setInterval(()=>{CookieCount()},5000/x);
+            console.log(btnId.level);
+
+             btnId.level++;
+            totalcookie=totalcookie-btnId.cost;
+            cursorClick.cost+=10*btnId.level;
+            document.getElementById("countCookie").innerText=totalcookie;
+
+            const autoClickBtn=document.getElementById(btnId.name);
+                    autoClickBtn.textContent=`${btnId.text} Cost: ${btnId.cost} Cookie`;
+
+
+
+            const autoClickcontent=document.createElement("div");
+            autoClickcontent.textContent=`${btnId.name} LEVEL ${btnId.level} autoClick every:  ${5000/(1000*x)}  Sec`;
+            document.getElementById("middleDiv").appendChild(autoClickcontent);
+             
+        
+        }
+    
+    </script>
+    
+</head>
+<body>
+  
+    
+    <div class="container ">
+        <div class="card">
+            <span class="flex flex-row">This count cookieClick :  <h1 id="countCookie">0</h1></span>
+            <img src="src/cookie.png" id="cookiePic" class="cookie" onclick="CookieCount()"/>
+
+
+        </div> 
+        <div class="card" id="middleDiv">
+
+        </div> 
+        <div class="card">
+            <button id="cursorAuto" class="btnDis" onclick="levelClicker(cursorClick)" disabled >
+                AUTO CLICK Cost 10 Cookie
+            </button>
+            <button id="GrandMa" class="btnDis" onclick="levelClicker(GrandMaClick)" disabled >
+                GrandMa Cost 50 Cookie
+            </button>
+        </div> 
+
+    
+    
+    
+    
+    </div>
+
+
+
+
+</body>
+</html>
