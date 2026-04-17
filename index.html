@@ -7,7 +7,7 @@
    @layer components {
  
     .container{
-        @apply flex flex-row justify-evenly ;
+        @apply flex flex-row justify-evenly min-h-screen;
     }
     .card{
         @apply flex flex-col justify-center items-center w-[30%] border-4;
@@ -27,34 +27,64 @@
     } 
     </style>
     <script>
-
+        const maxTime=10000;
         const cursorClick={
             name:"cursorAuto",
             level:0,
+            reducetime:1,
             cost:10,
             text:"AutoClick"
         };
         const GrandMaClick={
              name:"GrandMa",
             level:0,
+            reducetime:1.5,
             cost:50,
             text:"GranMa"
         }
+
+
+
+
+
         let arrBtn=[cursorClick,GrandMaClick];
         let totalcookie=0;
 
         
-        function CookieCount(){
+
+
+
+
+
+
+/////////// use for loop to auto open and close button first use in  function cookie count()
+        function control(){
+            setInterval(()=>{
+           
+                arrBtn.forEach(element => {
+                    (totalcookie>=element.cost)?openBtn(element):disabledBtn(element); 
+                  
+                })              
+            },20);
+
+        }
+//////////////// use for show count of cookie and click on cookie img
+  function CookieCount(){
             if(totalcookie) control();
             document.getElementById("countCookie").innerText++;
             totalcookie=document.getElementById("countCookie").innerText;
             
         }
-        function levelClicker(btnID){
-            autoClick(btnID);
-            disabledBtn(btnID)
-        }
+/////////////////// open + disabled button function//////////
+      
+    
 
+        function openBtn(btnId){
+            const autoClickBtn=document.getElementById(btnId.name);
+            autoClickBtn.className="btn";
+            autoClickBtn.disabled=false;
+
+        }
 
         function disabledBtn(btnID){
             const autoClickBtn=document.getElementById(btnID.name);
@@ -66,42 +96,17 @@
         }
 
 
+ ////////////////main auto click function       
+        function Clicker(btnId){
 
-
-        function control(){
-            setInterval(()=>{
-           
-                arrBtn.forEach(element => {
-                    if(totalcookie>element.cost){
-                    openBtn(element);
-                    }
-                    else{
-                        disabledBtn(element);
-                    }
-                });
-        }
-            ,20);
-
-        }
-
-
-
-
-        function openBtn(btnId){
-            const autoClickBtn=document.getElementById(btnId.name);
-            autoClickBtn.className="btn";
-            autoClickBtn.disabled=false;
-
-        }
-
-        function autoClick(btnId){
-            const x=btnId.level+1;
-            setInterval(()=>{CookieCount()},5000/x);
+            const x=(btnId.level+1)*btnId.reducetime;
+            setInterval(()=>{CookieCount()},(maxTime/x).toFixed(2));
             console.log(btnId.level);
 
              btnId.level++;
             totalcookie=totalcookie-btnId.cost;
-            cursorClick.cost+=10*btnId.level;
+            btnId.cost+=10*btnId.level;
+
             document.getElementById("countCookie").innerText=totalcookie;
 
             const autoClickBtn=document.getElementById(btnId.name);
@@ -110,10 +115,8 @@
 
 
             const autoClickcontent=document.createElement("div");
-            autoClickcontent.textContent=`${btnId.name} LEVEL ${btnId.level} autoClick every:  ${5000/(1000*x)}  Sec`;
+            autoClickcontent.textContent=`${btnId.name} LEVEL ${btnId.level} autoClick every:  ${(5000/(1000*x)).toFixed(2)}  Sec`;
             document.getElementById("middleDiv").appendChild(autoClickcontent);
-             
-        
         }
     
     </script>
@@ -133,10 +136,10 @@
 
         </div> 
         <div class="card">
-            <button id="cursorAuto" class="btnDis" onclick="levelClicker(cursorClick)" disabled >
+            <button id="cursorAuto" class="btnDis" onclick="Clicker(cursorClick)" disabled >
                 AUTO CLICK Cost 10 Cookie
             </button>
-            <button id="GrandMa" class="btnDis" onclick="levelClicker(GrandMaClick)" disabled >
+            <button id="GrandMa" class="btnDis" onclick="Clicker(GrandMaClick)" disabled >
                 GrandMa Cost 50 Cookie
             </button>
         </div> 
