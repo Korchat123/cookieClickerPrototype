@@ -21,102 +21,29 @@
     .btnDis{
         @apply w-full  bg-gray-400;
     }
-
+    .floatingNum{
+        @apply absolute text-amber-300 font-extrabold text-[5vh] pointer-events-none ;
+        animation: floatup 2s;
+        
+    }
+    @keyframes floatup{
+        0% {
+        transform: translateY(0);
+        opacity: 1;
+        }
+         100% {
+        transform: translateY(-100px);
+        opacity: 0;
+         }
+    }
 
 
     } 
     </style>
-    <script>
-        const maxTime=1000;
-
-        class btnClicker{
-            level=0;
-          //  step=10;
-            constructor(name,reducetime,cost,text,step=10){
-                this.name=name;
-                this.reducetime=reducetime;
-                this.cost=cost;
-                this.text=text;
-                this.step=step;
-            }
-        }
-        const CursorClick=new btnClicker("cursorAuto",1,10,"CursorAuto");
-        const GrandMaClick=new btnClicker("GrandMa",1.5,50,"GranMa",20);
-        const FarmClick=new btnClicker("Farm",3,200,"Farm",100);
-        const Mine=new btnClicker("Mine",5,500,"Mine",200)
-        let arrBtn=[CursorClick,GrandMaClick];
-        let totalcookie=0;
-
-        
 
 
 
-
-
-
-/////////// use for loop to auto open and close button first use in  function cookie count()
-        function control(){
-            setInterval(()=>{
-           
-                arrBtn.forEach(element => {
-                    (totalcookie>=element.cost)?openBtn(element):disabledBtn(element); 
-                  
-                })              
-            },20);
-
-        }
-//////////////// use for show count of cookie and click on cookie img
-  function CookieCount(){
-            if(totalcookie) control();
-            document.getElementById("countCookie").innerText++;
-            totalcookie=document.getElementById("countCookie").innerText;
-            
-        }
-/////////////////// open + disabled button function//////////
-      
     
-
-        function openBtn(btnId){
-            const autoClickBtn=document.getElementById(btnId.name);
-            autoClickBtn.className="btn";
-            autoClickBtn.disabled=false;
-
-        }
-
-        function disabledBtn(btnID){
-            const autoClickBtn=document.getElementById(btnID.name);
-
-            autoClickBtn.className="btnDis";
-            autoClickBtn.disabled=true;
-
-            console.dir(autoClickBtn);
-        }
-
-
- ////////////////main auto click function       
-        function Clicker(btnId){
-
-            const x=(btnId.level+1)*btnId.reducetime;
-            setInterval(()=>{CookieCount()},(maxTime/x).toFixed(2));
-            console.log(btnId.level);
-
-             btnId.level++;
-            totalcookie=totalcookie-btnId.cost;
-            btnId.cost+=btnId.step*btnId.level;
-
-            document.getElementById("countCookie").innerText=totalcookie;
-
-            const autoClickBtn=document.getElementById(btnId.name);
-                    autoClickBtn.textContent=`${btnId.text} Cost: ${btnId.cost} Cookie`;
-
-
-
-            const autoClickcontent=document.createElement("div");
-            autoClickcontent.textContent=`${btnId.name} LEVEL ${btnId.level} autoClick every:  ${(maxTime/(1000*x)).toFixed(2)}  Sec`;
-            document.getElementById("middleDiv").appendChild(autoClickcontent);
-        }
-    
-    </script>
     
 </head>
 <body>
@@ -125,7 +52,9 @@
     <div class="container ">
         <div class="card">
             <span class="flex flex-row">This count cookieClick :  <h1 id="countCookie">0</h1></span>
-            <img src="src/cookie.png" id="cookiePic" class="cookie" onclick="CookieCount()"/>
+           <div class="flex flex-row justify-center m-0 p-0" id="CookieBox">
+             <img src="src/cookie.png" id="cookiePic" class="cookie"/>
+            </div>
 
 
         </div> 
@@ -155,6 +84,6 @@
 
 
 
-
+<script src="cookie.js"></script>
 </body>
 </html>
