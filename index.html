@@ -27,13 +27,13 @@
     } 
     </style>
     <script>
-        const maxTime=10000;
+        const maxTime=1000;
         const cursorClick={
             name:"cursorAuto",
             level:0,
             reducetime:1,
             cost:10,
-            text:"AutoClick"
+            text:"CursorClick"
         };
         const GrandMaClick={
              name:"GrandMa",
@@ -115,7 +115,7 @@
 
 
             const autoClickcontent=document.createElement("div");
-            autoClickcontent.textContent=`${btnId.name} LEVEL ${btnId.level} autoClick every:  ${(5000/(1000*x)).toFixed(2)}  Sec`;
+            autoClickcontent.textContent=`${btnId.name} LEVEL ${btnId.level} autoClick every:  ${(maxTime/(1000*x)).toFixed(2)}  Sec`;
             document.getElementById("middleDiv").appendChild(autoClickcontent);
         }
     
@@ -137,7 +137,7 @@
         </div> 
         <div class="card">
             <button id="cursorAuto" class="btnDis" onclick="Clicker(cursorClick)" disabled >
-                AUTO CLICK Cost 10 Cookie
+               CursorClick Cost 10 Cookie
             </button>
             <button id="GrandMa" class="btnDis" onclick="Clicker(GrandMaClick)" disabled >
                 GrandMa Cost 50 Cookie
