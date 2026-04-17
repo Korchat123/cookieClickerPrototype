@@ -14,8 +14,8 @@
         const CursorClick=new btnClicker("cursorAuto",1,10,"CursorAuto");
         const GrandMaClick=new btnClicker("GrandMa",1.5,50,"GranMa",20);
         const FarmClick=new btnClicker("Farm",3,200,"Farm",100);
-        const Mine=new btnClicker("Mine",5,500,"Mine",200)
-        let arrBtn=[CursorClick,GrandMaClick,FarmClick,Mine];
+        const MineClick=new btnClicker("Mine",5,500,"Mine",200)
+        let arrBtn=[CursorClick,GrandMaClick,FarmClick,MineClick];
         let totalcookie=0;
 
         
