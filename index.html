@@ -28,26 +28,23 @@
     </style>
     <script>
         const maxTime=1000;
-        const cursorClick={
-            name:"cursorAuto",
-            level:0,
-            reducetime:1,
-            cost:10,
-            text:"CursorClick"
-        };
-        const GrandMaClick={
-             name:"GrandMa",
-            level:0,
-            reducetime:1.5,
-            cost:50,
-            text:"GranMa"
+
+        class btnClicker{
+            level=0;
+          //  step=10;
+            constructor(name,reducetime,cost,text,step=10){
+                this.name=name;
+                this.reducetime=reducetime;
+                this.cost=cost;
+                this.text=text;
+                this.step=step;
+            }
         }
-
-
-
-
-
-        let arrBtn=[cursorClick,GrandMaClick];
+        const CursorClick=new btnClicker("cursorAuto",1,10,"CursorAuto");
+        const GrandMaClick=new btnClicker("GrandMa",1.5,50,"GranMa",20);
+        const FarmClick=new btnClicker("Farm",3,200,"Farm",100);
+        const Mine=new btnClicker("Mine",5,500,"Mine",200)
+        let arrBtn=[CursorClick,GrandMaClick];
         let totalcookie=0;
 
         
@@ -105,7 +102,7 @@
 
              btnId.level++;
             totalcookie=totalcookie-btnId.cost;
-            btnId.cost+=10*btnId.level;
+            btnId.cost+=btnId.step*btnId.level;
 
             document.getElementById("countCookie").innerText=totalcookie;
 
@@ -132,15 +129,21 @@
 
 
         </div> 
-        <div class="card" id="middleDiv">
+        <div class="card justify-start" id="middleDiv">
 
         </div> 
         <div class="card">
-            <button id="cursorAuto" class="btnDis" onclick="Clicker(cursorClick)" disabled >
+            <button id="cursorAuto" class="btnDis" onclick="Clicker(CursorClick)" disabled >
                CursorClick Cost 10 Cookie
             </button>
             <button id="GrandMa" class="btnDis" onclick="Clicker(GrandMaClick)" disabled >
                 GrandMa Cost 50 Cookie
+            </button>
+             <button id="Farm" class="btnDis" onclick="Clicker(FarmClick)" disabled >
+                GrandMa Cost 200 Cookie
+            </button>
+             <button id="Mine" class="btnDis" onclick="Clicker(MineClick)" disabled >
+                GrandMa Cost 500 Cookie
             </button>
         </div> 
 
